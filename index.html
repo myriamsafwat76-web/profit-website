@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ProFit Ultimate</title>
+
+<style>
+body{font-family:Arial,Helvetica,sans-serif;margin:0;background:#0f172a;color:#e5e7eb}
+header{background:#020617;padding:20px;text-align:center}
+header h1{margin:0;font-size:36px}
+nav{background:#111827;padding:12px;text-align:center;position:sticky;top:0;z-index:10}
+nav a{color:#e5e7eb;margin:0 10px;text-decoration:none;font-weight:bold}
+nav a:hover{color:#38bdf8}
+section{padding:40px;max-width:1200px;margin:auto}
+.card{background:#1e293b;padding:20px;margin:20px 0;border-radius:14px;box-shadow:0 10px 25px rgba(0,0,0,0.4)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
+button{padding:10px 18px;border:none;border-radius:8px;background:#38bdf8;color:black;font-weight:bold;cursor:pointer}
+button:hover{opacity:.9}
+input,select{padding:8px;border-radius:6px;border:none;margin:5px}
+.progress{background:#334155;border-radius:10px;height:20px;margin-top:10px}
+.bar{background:#22c55e;height:100%;width:0%;border-radius:10px;transition:.4s}
+.badge{background:#22c55e;color:black;padding:6px 10px;border-radius:8px;font-size:12px;margin-right:6px}
+video{width:100%;border-radius:10px}
+table{width:100%;border-collapse:collapse}
+th,td{padding:8px;border-bottom:1px solid #334155;text-align:left}
+footer{background:#020617;text-align:center;padding:20px;margin-top:40px}
+</style>
+
+</head>
+<body>
+
+<header>
+<h1>ProFit Ultimate Platform</h1>
+<p>AI Workouts • Nutrition • Tracking • Athlete Tools</p>
+</header>
+
+<nav>
+<a href="#planner">Planner</a>
+<a href="#workouts">Exercises</a>
+<a href="#ai">AI Workout</a>
+<a href="#nutrition">Nutrition</a>
+<a href="#health">Health Tools</a>
+<a href="#timer">Timer</a>
+<a href="#progress">Progress</a>
+<a href="#leaderboard">Leaderboard</a>
+</nav>
+
+<section>
+<div class="card">
+<h2>Account</h2>
+<input id="username" placeholder="Enter username">
+<button onclick="login()">Login</button>
+<p id="welcome"></p>
+</div>
+</section>
+
+<section id="planner">
+<div class="card">
+<h2>Weekly Planner</h2>
+<input id="exerciseInput" placeholder="Exercise">
+<select id="daySelect">
+<option>Sunday</option>
+<option>Monday</option>
+<option>Tuesday</option>
+<option>Wednesday</option>
+<option>Thursday</option>
+<option>Friday</option>
+<option>Saturday</option>
+</select>
+<button onclick="addWorkout()">Add Workout</button>
+<ul id="workoutList"></ul>
+</div>
+</section>
+
+<section id="workouts">
+<h2>Exercise Library</h2>
+<div class="grid">
+
+<div class="card">
+<h3>Push Ups</h3>
+<video controls src="https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4"></video>
+<p>Chest and arm strength</p>
+</div>
+
+<div class="card">
+<h3>Squats</h3>
+<video controls src="https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4"></video>
+<p>Leg power</p>
+</div>
+
+<div class="card">
+<h3>Plank</h3>
+<video controls src="https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4"></video>
+<p>Core strength</p>
+</div>
+
+</div>
+</section>
+
+<section id="ai">
+<div class="card">
+<h2>AI Workout Generator</h2>
+<select id="goal">
+<option value="strength">Strength</option>
+<option value="fat">Fat Loss</option>
+<option value="fitness">General Fitness</option>
+</select>
+<button onclick="generateWorkout()">Generate</button>
+<ul id="generatedWorkout"></ul>
+</div>
+</section>
+
+<section id="nutrition">
+<div class="card">
+<h2>Meal Planner</h2>
+<input id="meal" placeholder="Meal">
+<select id="mealDay">
+<option>Sunday</option>
+<option>Monday</option>
+<option>Tuesday</option>
+<option>Wednesday</option>
+<option>Thursday</option>
+<option>Friday</option>
+<option>Saturday</option>
+</select>
+<button onclick="addMeal()">Add Meal</button>
+<ul id="mealList"></ul>
+</div>
+</section>
+
+<section id="health">
+<div class="card">
+<h2>BMI Calculator</h2>
+<input id="height" placeholder="Height cm">
+<input id="weight" placeholder="Weight kg">
+<button onclick="calcBMI()">Calculate</button>
+<p id="bmiResult"></p>
+</div>
+
+<div class="card">
+<h2>Calories Burned</h2>
+<input id="minutes" placeholder="Workout minutes">
+<select id="exerciseType">
+<option value="5">Light</option>
+<option value="8">Moderate</option>
+<option value="12">Intense</option>
+</select>
+<button onclick="calcCalories()">Calculate</button>
+<p id="calorieResult"></p>
+</div>
+</section>
+
+<section id="timer">
+<div class="card">
+<h2>Workout Timer</h2>
+<h1 id="time">30</h1>
+<button onclick="startTimer()">Start</button>
+<button onclick="resetTimer()">Reset</button>
+</div>
+</section>
+
+<section id="progress">
+<div class="card">
+<h2>Progress</h2>
+<div class="progress">
+<div class="bar" id="progressBar"></div>
+</div>
+<button onclick="updateProgress()">Complete Workout</button>
+<div id="badges"></div>
+</div>
+</section>
+
+<section id="leaderboard">
+<div class="card">
+<h2>Leaderboard</h2>
+<table>
+<thead>
+<tr>
+<th>Player</th>
+<th>Points</th>
+</tr>
+</thead>
+<tbody id="leaderboardTable"></tbody>
+</table>
+</div>
+</section>
+
+<footer>
+<p>© 2026 ProFit Ultimate</p>
+</footer>
+
+<script>
+
+let progress=0
+let seconds=30
+let timer
+
+// LOGIN
+function login(){
+let name=document.getElementById("username").value
+if(name){
+localStorage.setItem("user",name)
+document.getElementById("welcome").innerText="Welcome "+name
+}
+}
+
+// WORKOUT PLANNER
+function addWorkout(){
+let ex=document.getElementById("exerciseInput").value
+let day=document.getElementById("daySelect").value
+let li=document.createElement("li")
+li.textContent=day+": "+ex
+workoutList.appendChild(li)
+}
+
+// MEAL PLANNER
+function addMeal(){
+let meal=document.getElementById("meal").value
+let day=document.getElementById("mealDay").value
+let li=document.createElement("li")
+li.textContent=day+": "+meal
+mealList.appendChild(li)
+}
+
+// TIMER
+function startTimer(){
+clearInterval(timer)
+timer=setInterval(()=>{
+seconds--
+if(seconds<=0)clearInterval(timer)
+document.getElementById("time").innerText=seconds
+},1000)
+}
+
+function resetTimer(){
+seconds=30
+document.getElementById("time").innerText=seconds
+}
+
+// BMI
+function calcBMI(){
+let h=document.getElementById("height").value/100
+let w=document.getElementById("weight").value
+let bmi=(w/(h*h)).toFixed(1)
+document.getElementById("bmiResult").innerText="BMI: "+bmi
+}
+
+// CALORIES
+function calcCalories(){
+let m=document.getElementById("minutes").value
+let type=document.getElementById("exerciseType").value
+let c=m*type
+calorieResult.innerText="Calories burned: "+c
+}
+
+// AI WORKOUT
+function generateWorkout(){
+let goal=document.getElementById("goal").value
+let list=document.getElementById("generatedWorkout")
+list.innerHTML=""
+
+let workouts={
+strength:["Push Ups 4x10","Pull Ups 4x6","Squats 4x12","Plank 60s"],
+fat:["Jump Rope 10min","Burpees 3x15","Running 15min","Mountain Climbers 3x20"],
+fitness:["Jogging 10min","Push Ups 3x10","Squats 3x15","Plank 30s"]
+}
+
+workouts[goal].forEach(w=>{
+let li=document.createElement("li")
+li.textContent=w
+list.appendChild(li)
+})
+}
+
+// PROGRESS
+function updateProgress(){
+progress+=10
+if(progress>100)progress=100
+progressBar.style.width=progress+"%"
+updateLeaderboard()
+checkAchievements()
+}
+
+// ACHIEVEMENTS
+function checkAchievements(){
+let box=document.getElementById("badges")
+
+if(progress>=30 && !document.getElementById("b1")){
+let b=document.createElement("span")
+b.className="badge"
+b.id="b1"
+b.textContent="Starter"
+box.appendChild(b)
+}
+
+if(progress>=60 && !document.getElementById("b2")){
+let b=document.createElement("span")
+b.className="badge"
+b.id="b2"
+b.textContent="Athlete"
+box.appendChild(b)
+}
+
+if(progress==100 && !document.getElementById("b3")){
+let b=document.createElement("span")
+b.className="badge"
+b.id="b3"
+b.textContent="Champion"
+box.appendChild(b)
+}
+}
+
+// LEADERBOARD
+let leaderboard=[
+{name:"Alex",points:80},
+{name:"Sam",points:60}
+]
+
+function updateLeaderboard(){
+let user=localStorage.getItem("user")||"You"
+leaderboard.push({name:user,points:progress})
+renderLeaderboard()
+}
+
+function renderLeaderboard(){
+leaderboardTable.innerHTML=""
+leaderboard.sort((a,b)=>b.points-a.points)
+
+leaderboard.forEach(p=>{
+let row=document.createElement("tr")
+row.innerHTML=`<td>${p.name}</td><td>${p.points}</td>`
+leaderboardTable.appendChild(row)
+})
+}
+
+renderLeaderboard()
+
+</script>
+
+</body>
+</html>
